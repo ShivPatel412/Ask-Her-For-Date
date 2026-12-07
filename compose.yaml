@@ -21,8 +21,8 @@ services:
       DATABASE_CONNECTION_LIMIT: "5"
       USE_SQLITE: "false"
 
-    expose:
-      - "3000"
+    ports:
+      - "127.0.0.1:13002:3000"
 
     networks:
       - frontend
