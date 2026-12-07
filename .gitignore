@@ -10,3 +10,9 @@ start-error.log
 .vercel
 .env*
 *.sqlite
+
+# ServerOS runtime credentials
+app.env
+.env
+.env.*
+!.env.example

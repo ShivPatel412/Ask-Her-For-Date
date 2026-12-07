@@ -1,0 +1,54 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      NEXT_TELEMETRY_DISABLED: "1"
+
+      SESSION_SECRET: ${SESSION_SECRET:?Required}
+
+      DATABASE_HOST: shiv-master-mysql
+      DATABASE_PORT: "3306"
+      DATABASE_NAME: ask_her_for_date
+      DATABASE_USER: askher_app
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Required}
+      DATABASE_CONNECTION_LIMIT: "5"
+      USE_SQLITE: "false"
+
+    expose:
+      - "3000"
+
+    networks:
+      - frontend
+      - database
+
+    mem_limit: 1g
+    cpus: 1.0
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 60s
+
+networks:
+  frontend:
+    driver: bridge
+
+  database:
+    external: true
+    name: askher-db-net
